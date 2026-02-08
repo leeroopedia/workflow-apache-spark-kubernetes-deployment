@@ -1,0 +1,27 @@
+# Configuration for local development with minikube
+#
+# Prerequisites:
+#   minikube start --cpus 3 --memory 4096
+
+# spark_home: /opt/spark
+
+kubernetes:
+  api_server: "https://192.168.49.2:8443"
+  namespace: "default"
+  service_account: "default"
+  container_image: "spark:latest"
+
+application:
+  name: "spark-pi-local"
+  jar: "local:///opt/spark/examples/jars/spark-examples_2.12-3.5.0.jar"
+  main_class: "org.apache.spark.examples.SparkPi"
+  deploy_mode: "cluster"
+
+resources:
+  driver:
+    memory: "512m"
+    cores: 1
+  executor:
+    memory: "512m"
+    cores: 1
+    instances: 1

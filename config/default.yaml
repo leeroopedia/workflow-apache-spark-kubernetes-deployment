@@ -1,0 +1,35 @@
+# Apache Spark Kubernetes Deployment - Default Configuration
+#
+# Copy this file and modify for your environment:
+#   cp config/default.yaml config/my-cluster.yaml
+
+# Spark installation path (optional, uses PATH if not set)
+# spark_home: /opt/spark
+
+# Kubernetes cluster settings
+kubernetes:
+  api_server: "https://kubernetes.default.svc:443"
+  namespace: "default"
+  service_account: "default"
+  container_image: "spark:latest"
+  # driver_pod_template: k8s/templates/driver-template.yaml
+  # executor_pod_template: k8s/templates/executor-template.yaml
+
+# Application settings
+application:
+  name: "spark-app"
+  jar: "local:///opt/spark/examples/jars/spark-examples_2.12-3.5.0.jar"
+  main_class: "org.apache.spark.examples.SparkPi"
+  deploy_mode: "cluster"
+  # args:
+  #   - "1000"
+
+# Resource allocation
+resources:
+  driver:
+    memory: "1g"
+    cores: 1
+  executor:
+    memory: "1g"
+    cores: 1
+    instances: 2

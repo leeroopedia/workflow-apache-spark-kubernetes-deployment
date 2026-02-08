@@ -1,0 +1,36 @@
+# Executor pod template for Spark on Kubernetes.
+#
+# Customize this template to control executor pod scheduling,
+# resource limits, volumes, and security contexts.
+#
+# Reference: https://spark.apache.org/docs/latest/running-on-kubernetes.html#pod-template
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    spark-role: executor
+spec:
+  containers:
+    - name: spark-kubernetes-executor
+      image: will-be-overwritten
+      # Uncomment to set resource limits beyond Spark's defaults:
+      # resources:
+      #   limits:
+      #     memory: "4Gi"
+      #     cpu: "4"
+      #   requests:
+      #     memory: "2Gi"
+      #     cpu: "2"
+  # Uncomment for node selection:
+  # nodeSelector:
+  #   node-type: spark-executor
+  # tolerations:
+  #   - key: "spark-role"
+  #     operator: "Equal"
+  #     value: "executor"
+  #     effect: "NoSchedule"
+  # Uncomment to set a non-root security context:
+  # securityContext:
+  #   runAsUser: 185
+  #   runAsGroup: 185
+  #   fsGroup: 185
